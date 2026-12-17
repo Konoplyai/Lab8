@@ -23,6 +23,7 @@
         <li><a href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <p class="favorites-counter" id="favorites-counter" aria-live="polite">У вибраному 0 товарів</p>
     <form class="site-header__search search-form" action="./index.html" method="get" role="search" aria-label="Пошук товарів">
       <label class="visually-hidden" for="site-search">Пошук товарів за назвою</label>
       <input class="search-form__input" type="search" id="site-search" name="q" placeholder="Пошук товарів" autocomplete="off">
@@ -99,6 +100,8 @@
                  loading="lazy">
             <div class="product-card__about">
               <p class="product-card__summary"></p>
+              <button class="product-card__toggle" type="button" data-action="toggle-description" aria-expanded="false"><span class="product-card__toggle-text">Показати опис</span><span class="visually-hidden"></span></button>
+              <p class="product-card__description" hidden></p>
             </div>
             <div class="product-card__footer">
               <dl class="product-card__meta">
@@ -125,7 +128,10 @@
                   <dd class="product-card__date"><time datetime="2026-01-01"></time></dd>
                 </div>
               </dl>
-              <a class="product-card__more" href="./details.html">Детальніше<span class="visually-hidden"></span></a>
+              <div class="product-card__actions">
+                <a class="product-card__more" href="./details.html">Детальніше<span class="visually-hidden"></span></a>
+                <button class="product-card__favorite" type="button" data-action="favorite" aria-pressed="false">У вибране<span class="visually-hidden"></span></button>
+              </div>
             </div>
           </article>
         </li>

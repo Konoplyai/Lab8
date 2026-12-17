@@ -33,6 +33,17 @@ export function createCard(item, template, baseHref) {
 
   card.querySelector('.product-card__summary').textContent = item.summary;
 
+  // Повний опис схований атрибутом hidden; id будується з id товару,
+  // тож він унікальний, і кнопка посилається на нього через aria-controls
+  const description = card.querySelector('.product-card__description');
+  description.id = `description-${item.id}`;
+  description.textContent = item.description;
+  const toggle = card.querySelector('[data-action="toggle-description"]');
+  toggle.setAttribute('aria-controls', description.id);
+  toggle.querySelector('.visually-hidden').textContent = `: ${item.title}`;
+
+  card.querySelector('[data-action="favorite"] .visually-hidden').textContent = `: ${item.title}`;
+
   const category = card.querySelector('.product-card__category');
   category.dataset.category = item.category; // колір бейджа з ЛР 5
   category.textContent = formatCategory(item.category);

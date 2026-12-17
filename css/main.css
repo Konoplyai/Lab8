@@ -1393,6 +1393,69 @@
     background-color: var(--color-surface);
   }
 
+  /* --- Кнопки дій у картках: стан - в атрибутах ARIA --- */
+  .product-card__toggle,
+  .product-card__favorite {
+    min-block-size: 2.75rem;
+    padding: var(--space-xs) var(--space-m);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .product-card__toggle:hover,
+  .product-card__favorite:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-surface-alt);
+  }
+
+  .product-card__toggle[aria-expanded="true"] {
+    border-color: var(--color-text);
+    background-color: var(--color-surface-alt);
+  }
+
+  .product-card__description {
+    margin: 0;
+    padding-inline-start: var(--space-s);
+    border-inline-start: 3px solid var(--color-accent);
+  }
+
+  /* Вибраний товар: колір + заповнена зірочка, а не лише колір */
+  .product-card__favorite::before {
+    content: "☆ ";
+  }
+
+  .product-card__favorite[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .product-card__favorite[aria-pressed="true"]::before {
+    content: "★ ";
+  }
+
+  /* «Детальніше» і «У вибране» в одному рядку */
+  .product-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  /* --- Лічильник вибраного в шапці (жива область) --- */
+  .favorites-counter {
+    margin: 0;
+    padding: var(--space-xs) var(--space-m);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-alt);
+    font-weight: 600;
+  }
+
   /* --- кінець блоку ЛР 8 --- */
 }
 
@@ -1427,6 +1490,12 @@
 
 /* ---------- Шар utilities ---------- */
 @layer utilities {
+  /* Атрибут hidden ховає елемент, навіть якщо компонент задав йому display
+     (шар utilities останній, тож це правило перемагає правила компонентів) */
+  [hidden] {
+    display: none;
+  }
+
   .visually-hidden {
     position: absolute;
     inline-size: 1px;
