@@ -17,12 +17,12 @@
 
 Спільні для всіх сторінок: посилання «Перейти до основного вмісту», шапка з меню (`aria-label="Основна навігація"`, `aria-current="page"`), підвал, піктограма сайту. Усі сторінки оформлено однією таблицею стилів [css/main.css](css/main.css): каскадні шари, дизайн-токени, BEM-класи, світла й темна тема (за налаштуванням системи).
 
-Словник полів моделі — у файлі [docs/model.md](docs/model.md). Форми надсилаються методом GET, власного JavaScript немає.
+Словник полів моделі — у файлі [docs/model.md](docs/model.md). Форми надсилаються методом GET. З ЛР 8 каталог і сторінку деталей будує JavaScript (ES-модулі в `js/`); відкривати сайт потрібно через локальний сервер, а не `file://`.
 
 ## Структура
 
 ```
-Lab7/
+Lab8/
 ├── index.html
 ├── details.html
 ├── about.html
@@ -44,6 +44,24 @@ Lab7/
 ## Джерела медіа
 
 Ілюстрації товарів і відео створено для цього проєкту на основі емодзі зі шрифту Segoe UI Emoji (Microsoft, Windows); фото зі сторонніх сайтів не використовуються.
+
+## JavaScript (ЛР 8)
+
+Каталог і сторінка деталей будуються з масиву `js/data.js` за шаблонами `<template>`. Дані виводяться лише через `textContent`, властивості й атрибути, `innerHTML` не використовується.
+
+| Модуль | Що робить | Експортує |
+|---|---|---|
+| `js/data.js` | масив із 8 товарів (поля - зі словника моделі) | `products` |
+| `js/dom.js` | обов'язкові елементи сторінки | `requireElement` |
+| `js/format.js` | чисті функції форматування (Intl) | `formatPrice`, `formatQuantity`, `formatDate`, `pluralize`, `formatFavoritesCount`, `formatCategory`, `formatAvailability`, `buildDetailsUrl`, `buildImagePath`, `PRODUCT_FORMS` |
+| `js/card.js` | картка з шаблону | `createCard` |
+| `js/catalog.js` | рендер списку й порожній стан | `renderCatalog`, `createEmptyState` |
+| `js/actions.js` | дії «У вибране» й «Показати опис», один делегований обробник | `createCatalogClickHandler`, `toggleFavorite`, `toggleDescription`, `countFavorites` |
+| `js/details.js` | сторінка деталей за `?id=` і стан «Позицію не знайдено» | `findProduct`, `buildPageTitle`, `createProductView`, `renderProduct`, `updateBreadcrumbs` |
+| `js/main.js` | точка входу каталогу | - |
+| `js/details-page.js` | точка входу сторінки деталей | - |
+
+Запуск локально: `python -m http.server` у папці проєкту, далі http://localhost:8000/.
 
 ## Компонування Grid (ЛР 7)
 
@@ -83,4 +101,4 @@ Lab7/
 
 ## Сайт
 
-https://konoplyai.github.io/Lab7/
+https://konoplyai.github.io/Lab8/
