@@ -9,6 +9,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body class="page">
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -79,353 +80,56 @@
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Товари</h2>
-      <p class="catalog__count">Знайдено товарів: <output id="catalog-count" form="filters-form">8</output></p>
+      <p class="catalog__count">Знайдено товарів: <output id="catalog-count" form="filters-form">0</output></p>
 
-      <ul class="catalog__list" id="catalog-list">
+      <noscript>
+        <p class="catalog__noscript">Каталог будується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити товари.</p>
+      </noscript>
+      <ul class="catalog__list" id="catalog-list"></ul>
+
+      <template id="product-card-template">
         <li class="catalog__item">
-          <article class="product-card" id="product-1">
-            <h3 class="product-card__title"><a href="./details.html?id=1">Насіння томату «Бичаче серце»</a></h3>
+          <article class="product-card">
+            <h3 class="product-card__title"><a class="product-card__link" href="./details.html"></a></h3>
             <img class="product-card__image"
-                 src="./images/products/tomato-seeds-400.jpg"
-                 srcset="./images/products/tomato-seeds-400.jpg 400w, ./images/products/tomato-seeds-800.jpg 800w"
+                 src="./images/favicon.svg"
                  sizes="(max-width: 640px) 100vw, 400px"
                  width="400" height="300"
-                 alt="Червоний стиглий томат — ілюстрація до пакета насіння"
-                 fetchpriority="high">
-            <p class="product-card__description">
-              Високорослий сорт для теплиць і відкритого ґрунту. Плоди до 600 г, м'ясисті й солодкі, добре підходять для салатів.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="seeds">Насіння</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="35">35 ₴</data> за пакет (0,2 г)</dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="120">120 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2026-02-10">10 лютого 2026 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=1">Детальніше<span class="visually-hidden">: Насіння томату «Бичаче серце»</span></a>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-2">
-            <h3 class="product-card__title"><a href="./details.html?id=2">Ґрунт універсальний, 10 л</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/universal-soil-400.jpg"
-                 srcset="./images/products/universal-soil-400.jpg 400w, ./images/products/universal-soil-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Паросток, що проріс із ґрунту — ілюстрація до мішка універсального ґрунту"
+                 alt=""
                  loading="lazy">
-            <p class="product-card__description">
-              Готова суміш торфу, піску й компосту для розсади, кімнатних і садових рослин. Кислотність pH 5,5–6,5.
-            </p>
+            <div class="product-card__about">
+              <p class="product-card__summary"></p>
+            </div>
             <div class="product-card__footer">
               <dl class="product-card__meta">
                 <div class="product-card__meta-item">
                   <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="soil">Ґрунти та добрива</dd>
+                  <dd class="product-card__category"></dd>
                 </div>
                 <div class="product-card__meta-item">
                   <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
+                  <dd class="product-card__status"></dd>
                 </div>
               </dl>
               <dl class="product-card__details">
                 <div class="product-card__detail">
                   <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="89">89 ₴</data> за мішок</dd>
+                  <dd class="product-card__price"><data value="0"></data><span class="product-card__price-unit"></span></dd>
                 </div>
                 <div class="product-card__detail">
                   <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="40">40 шт.</data></dd>
+                  <dd class="product-card__stock"><data value="0"></data></dd>
                 </div>
                 <div class="product-card__detail">
                   <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2026-03-01">1 березня 2026 р.</time></dd>
+                  <dd class="product-card__date"><time datetime="2026-01-01"></time></dd>
                 </div>
               </dl>
-              <a class="product-card__more" href="./details.html?id=2">Детальніше<span class="visually-hidden">: Ґрунт універсальний, 10 л</span></a>
+              <a class="product-card__more" href="./details.html">Детальніше<span class="visually-hidden"></span></a>
             </div>
           </article>
         </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-3">
-            <h3 class="product-card__title"><a href="./details.html?id=3">Секатор садовий з храповим механізмом</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/pruner-400.jpg"
-                 srcset="./images/products/pruner-400.jpg 400w, ./images/products/pruner-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Розкриті ножиці з червоними ручками — ілюстрація до садового секатора"
-                 loading="lazy">
-            <p class="product-card__description">
-              Ріже гілки діаметром до 25 мм у кілька натискань. Леза зі сталі з антипригарним покриттям, ручки не ковзають.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="tools">Інструменти</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="349">349 ₴</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="15">15 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2026-01-20">20 січня 2026 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=3">Детальніше<span class="visually-hidden">: Секатор садовий з храповим механізмом</span></a>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-4">
-            <h3 class="product-card__title"><a href="./details.html?id=4">Лійка пластикова з розсіювачем, 5 л</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/watering-can-400.jpg"
-                 srcset="./images/products/watering-can-400.jpg 400w, ./images/products/watering-can-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Блакитна крапля води — ілюстрація до садової лійки"
-                 loading="lazy">
-            <p class="product-card__description">
-              Легка лійка зі знімним розсіювачем: дрібний душ для розсади або рівний струмінь для грядок.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="watering">Полив</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="false">Немає в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="219">219 ₴</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="0">0 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2025-11-05">5 листопада 2025 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=4">Детальніше<span class="visually-hidden">: Лійка пластикова з розсіювачем, 5 л</span></a>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-5">
-            <h3 class="product-card__title"><a href="./details.html?id=5">Саджанець яблуні «Голден Делішес»</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/apple-sapling-400.jpg"
-                 srcset="./images/products/apple-sapling-400.jpg 400w, ./images/products/apple-sapling-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Червоне яблуко з листочком — ілюстрація до саджанця яблуні"
-                 loading="lazy">
-            <p class="product-card__description">
-              Дворічний саджанець із закритою кореневою системою. Зимовий сорт, перші плоди на 3–4 рік після посадки.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="seedlings">Саджанці та цибулини</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="280">280 ₴</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="12">12 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2026-03-15">15 березня 2026 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=5">Детальніше<span class="visually-hidden">: Саджанець яблуні «Голден Делішес»</span></a>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-6">
-            <h3 class="product-card__title"><a href="./details.html?id=6">Насіння огірка «Ніжинський»</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/cucumber-seeds-400.jpg"
-                 srcset="./images/products/cucumber-seeds-400.jpg 400w, ./images/products/cucumber-seeds-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Зелений огірок у пухирцях — ілюстрація до пакета насіння"
-                 loading="lazy">
-            <p class="product-card__description">
-              Класичний бджолозапильний сорт для засолювання. Хрусткі горбкуваті плоди 10–12 см без гіркоти.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="seeds">Насіння</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="28">28 ₴</data> за пакет (1 г)</dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="200">200 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2026-02-18">18 лютого 2026 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=6">Детальніше<span class="visually-hidden">: Насіння огірка «Ніжинський»</span></a>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-7">
-            <h3 class="product-card__title"><a href="./details.html?id=7">Добриво комплексне NPK 16-16-16, 1 кг</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/npk-fertilizer-400.jpg"
-                 srcset="./images/products/npk-fertilizer-400.jpg 400w, ./images/products/npk-fertilizer-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Зелена гілочка з листям — ілюстрація до комплексного добрива"
-                 loading="lazy">
-            <p class="product-card__description">
-              Рівні частки азоту, фосфору й калію для овочів, ягід і квітів. Розчиняється у воді, підходить для підживлення через полив.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="soil">Ґрунти та добрива</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="129">129 ₴</data> за пакет</dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="25">25 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2026-02-25">25 лютого 2026 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=7">Детальніше<span class="visually-hidden">: Добриво комплексне NPK 16-16-16, 1 кг</span></a>
-            </div>
-          </article>
-        </li>
-
-        <li class="catalog__item">
-          <article class="product-card" id="product-8">
-            <h3 class="product-card__title"><a href="./details.html?id=8">Цибулини тюльпанів «Рожевий світанок», 10 шт.</a></h3>
-            <img class="product-card__image"
-                 src="./images/products/tulip-bulbs-400.jpg"
-                 srcset="./images/products/tulip-bulbs-400.jpg 400w, ./images/products/tulip-bulbs-800.jpg 800w"
-                 sizes="(max-width: 640px) 100vw, 400px"
-                 width="400" height="300"
-                 alt="Рожевий тюльпан — ілюстрація до набору цибулин"
-                 loading="lazy">
-            <p class="product-card__description">
-              Ранні тюльпани висотою 40–45 см. Висаджують восени на глибину 10–15 см, цвітуть у квітні.
-            </p>
-            <div class="product-card__footer">
-              <dl class="product-card__meta">
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Категорія</dt>
-                  <dd class="product-card__category" data-category="seedlings">Саджанці та цибулини</dd>
-                </div>
-                <div class="product-card__meta-item">
-                  <dt class="visually-hidden">Наявність</dt>
-                  <dd class="product-card__status" data-in-stock="true">Є в наявності</dd>
-                </div>
-              </dl>
-              <dl class="product-card__details">
-                <div class="product-card__detail">
-                  <dt>Ціна</dt>
-                  <dd class="product-card__price"><data value="150">150 ₴</data> за набір</dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>На складі</dt>
-                  <dd class="product-card__stock"><data value="30">30 шт.</data></dd>
-                </div>
-                <div class="product-card__detail">
-                  <dt>Надійшов</dt>
-                  <dd class="product-card__date"><time datetime="2025-09-12">12 вересня 2025 р.</time></dd>
-                </div>
-              </dl>
-              <a class="product-card__more" href="./details.html?id=8">Детальніше<span class="visually-hidden">: Цибулини тюльпанів «Рожевий світанок», 10 шт.</span></a>
-            </div>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 
