@@ -1456,6 +1456,15 @@
     font-weight: 600;
   }
 
+  /* --- Сторінка деталей, яку наповнює скрипт --- */
+  .product-page__loading {
+    color: var(--color-text-muted);
+  }
+
+  .product__description {
+    max-inline-size: var(--text-width);
+  }
+
   /* --- кінець блоку ЛР 8 --- */
 }
 
